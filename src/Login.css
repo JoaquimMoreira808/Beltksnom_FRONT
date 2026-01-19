@@ -1,0 +1,73 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e8f2c4;
+  background-image: 
+    linear-gradient(#d4e0a8 3px, transparent 3px),
+    linear-gradient(90deg, #d4e0a8 3px, transparent 3px);
+  background-size: 60px 60px;
+}
+
+.login-box {
+  background-color: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 90%;
+}
+
+.login-box h1 {
+  margin: 0 0 10px 0;
+  color: #282c34;
+  text-align: center;
+}
+
+.login-box h2 {
+  margin: 0 0 30px 0;
+  color: #666;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.error-message {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #c4ccf2;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  background-color: #b4bbe0;
+}
+
+.toggle-btn {
+  width: 100%;
+  padding: 10px;
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  margin-top: 15px;
+  text-decoration: underline;
+}
+
+.toggle-btn:hover {
+  color: #333;
+}

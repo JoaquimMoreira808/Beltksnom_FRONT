@@ -1,0 +1,542 @@
+.App {
+  min-height: 100vh;
+  background-color: #e8f2c4;
+  background-image: 
+    linear-gradient(#d4e0a8 3px, transparent 3px),
+    linear-gradient(90deg, #d4e0a8 3px, transparent 3px);
+  background-size: 60px 60px;
+}
+
+.App-header {
+  background-color: #282c34;
+  padding: 20px;
+  color: white;
+  text-align: center;
+  position: relative;
+  z-index: 100;
+}
+
+.App-header h1 {
+  margin: 0;
+}
+
+.header-controls {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.switch-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+}
+
+.switch-label input[type="checkbox"] {
+  position: relative;
+  width: 50px;
+  height: 24px;
+  appearance: none;
+  background-color: #555;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.switch-label input[type="checkbox"]:checked {
+  background-color: #c4ccf2;
+}
+
+.switch-label input[type="checkbox"]::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: white;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.3s;
+}
+
+.switch-label input[type="checkbox"]:checked::before {
+  transform: translateX(26px);
+}
+
+.profile-btn {
+  background-color: #c4ccf2;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: 'Roboto Mono', monospace;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #333;
+}
+
+.profile-btn:hover {
+  background-color: #b4bbe0;
+}
+
+.profile-menu {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  background-color: white;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  z-index: 10000;
+  min-width: 150px;
+}
+
+.dropdown button {
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: 'Roboto Mono', monospace;
+  color: #333;
+  transition: background-color 0.2s;
+}
+
+.dropdown button:hover {
+  background-color: #f0f0f0;
+}
+
+.timeline-container {
+  padding: 40px 20px;
+}
+
+.user-card {
+  background-color: #c4ccf2;
+  padding: 0;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 3px solid #9ba3d4;
+  display: flex;
+  align-items: stretch;
+  min-height: 120px;
+  position: relative;
+}
+
+.user-card h2 {
+  margin: 0;
+  font-size: 3rem;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+}
+
+.tasks-row {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  padding: 20px 20px 20px 0;
+  flex: 1;
+  align-items: center;
+}
+
+.add-task-btn {
+  background-color: white;
+  border: 2px dashed #9ba3d4;
+  border-radius: 6px;
+  min-width: 60px;
+  height: 60px;
+  cursor: pointer;
+  font-size: 2rem;
+  color: #9ba3d4;
+  font-family: 'Roboto Mono', monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  margin-right: 20px;
+}
+
+.add-task-btn:hover {
+  background-color: #f0f0f0;
+  border-color: #7a84b8;
+  color: #7a84b8;
+}
+
+.add-task-timeline-btn {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 3rem;
+  color: #9ba3d4;
+  font-family: 'Roboto Mono', monospace;
+  cursor: pointer;
+  transition: color 0.2s;
+  font-weight: 300;
+  user-select: none;
+}
+
+.add-task-timeline-btn:hover {
+  color: #7a84b8;
+}
+
+.task-card {
+  background-color: white;
+  padding: 15px 20px;
+  border-radius: 6px;
+  min-width: 200px;
+  cursor: grab;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  user-select: none;
+}
+
+.task-card.locked {
+  background-color: #e0e0e0;
+  color: #888;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.task-card .lock-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #666;
+  opacity: 0.5;
+}
+
+.task-card.locked h3 {
+  opacity: 0.6;
+}
+
+.task-card:active {
+  cursor: grabbing;
+  opacity: 0.5;
+}
+
+.task-arrow {
+  font-size: 2rem;
+  color: #333;
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 700;
+  margin: 0 25px;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.dependency-arrow {
+  font-size: 2rem;
+  color: #b03e4b;
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 700;
+  margin: 0 25px;
+  pointer-events: none;
+  flex-shrink: 0;
+  animation: pulseDependency 2s ease-in-out infinite;
+}
+
+@keyframes pulseDependency {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.task-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #333;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-overlay.closing {
+  animation: fadeOut 0.3s ease-out;
+}
+
+.modal-overlay.closing .modal {
+  animation: modalDisappear 0.3s ease-out;
+}
+
+.modal {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  animation: modalAppear 0.4s ease-out;
+}
+
+@keyframes modalAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.02) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes modalDisappear {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #666;
+}
+
+.modal-close:hover {
+  color: #333;
+}
+
+.modal h2 {
+  margin: 0 0 20px 0;
+  color: #333;
+}
+
+.modal p {
+  margin: 10px 0;
+  color: #666;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #333;
+  font-family: 'Roboto Mono', monospace;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: 'Roboto Mono', monospace;
+}
+
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: 'Roboto Mono', monospace;
+  background-color: white;
+  cursor: pointer;
+}
+
+.emoji-picker {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.emoji-option {
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 6px;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.emoji-option:hover {
+  background-color: #f0f0f0;
+}
+
+.emoji-option.selected {
+  background-color: #c4ccf2;
+}
+
+.save-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #c4ccf2;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: 'Roboto Mono', monospace;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.save-btn:hover {
+  background-color: #b4bbe0;
+}
+
+.delete-zone {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 80px;
+  height: 80px;
+  background-color: #b03e4b;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  z-index: 10000;
+  box-shadow: 0 4px 12px rgba(176, 62, 75, 0.4);
+  opacity: 0;
+  animation: fadeIn 0.3s ease-out forwards;
+  transition: transform 0.3s ease-out;
+}
+
+.delete-zone svg {
+  transition: transform 0.35s ease-out;
+}
+
+.delete-zone.hover-active {
+  transform: scale(1.3);
+}
+
+.delete-zone.hover-active svg {
+  transform: scale(0.85);
+}
+
+.delete-zone.deleting {
+  animation: deleteAnimation 2s ease-out forwards, pulse 0.6s ease-in-out;
+}
+
+.delete-zone.fading-out {
+  animation: fadeOut 0.3s ease-out forwards;
+}
+
+.delete-zone.deleting svg {
+  animation: shake 0.5s ease-in-out, iconPulse 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes deleteAnimation {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    transform: scale(1);
+    background-color: #b03e4b;
+  }
+  25% { 
+    transform: scale(1.2);
+    background-color: #8a2f38;
+  }
+  50% { 
+    transform: scale(0.9);
+    background-color: #d04e5c;
+  }
+  75% { 
+    transform: scale(1.1);
+    background-color: #8a2f38;
+  }
+}
+
+@keyframes iconPulse {
+  0%, 100% { 
+    transform: scale(1) rotate(0deg);
+  }
+  25% { 
+    transform: scale(1.3) rotate(0deg);
+  }
+  50% { 
+    transform: scale(0.8) rotate(0deg);
+  }
+  75% { 
+    transform: scale(1.2) rotate(0deg);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  10%, 30%, 50%, 70%, 90% { transform: rotate(-10deg); }
+  20%, 40%, 60%, 80% { transform: rotate(10deg); }
+}
+
+@keyframes arrowFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
